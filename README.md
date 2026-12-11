@@ -5,3 +5,5 @@
 - Redirects live in `site/_redirects`, headers in `site/_headers`.
 
 Publishing: push to `main` and Netlify deploys automatically.
+
+Commits must be authored as `367883760+atishghai@users.noreply.github.com` (the owner's GitHub account), or Netlify blocks the deploy as an unrecognised contributor.
