@@ -231,7 +231,7 @@ def cta_band(h='Ready to book?', p='Book online or give us a call and we will fi
     return f'''<section class="sec"><div class="wrap"><div class="ctab"><div><h2>{h}</h2><p>{p}</p></div><div class="btns"><a class="btn btn-m" href="/booking/">{ic('cal',18)} Book online</a><a class="btn btn-ghost" href="tel:{TEL}">{ic('phone',18)} {PHONE}</a></div></div></div></section>'''
 
 def aside(extra=''):
-    return f'''<aside class="side"><div class="sbox"><h3>Book an appointment</h3><p>Pick a time online. You will get an email confirmation straight away.</p><a class="btn btn-g blk" href="/booking/">Book online</a><a class="btn btn-o blk" href="tel:{TEL}">Call {PHONE}</a></div>
+    return f'''<aside class="side"><div class="sbox"><h3>Book an appointment</h3><p>Book online or call us and we will find a time that suits you.</p><a class="btn btn-g blk" href="/booking/">Book online</a><a class="btn btn-o blk" href="tel:{TEL}">Call {PHONE}</a></div>
 <div class="sbox lite"><h3>Find us</h3><p>{STREET}, {TOWN}, {PC}</p><ul class="hrs">{''.join(f'<li><span>{d}</span><b>{t}</b></li>' for d,t in hrs_short())}</ul><a href="{GMAPS}" rel="noopener" class="lnk">Get directions {ic('arrow',16)}</a></div>{extra}</aside>'''
 
 def related_posts(slugs):
