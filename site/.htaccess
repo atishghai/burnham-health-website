@@ -1,0 +1,59 @@
+# Burnham Health Pharmacy - Apache (GoDaddy cPanel) rules
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Force HTTPS and non-www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://burnhamhealthpharmacy.co.uk/$1 [R=301,L]
+# Old WordPress addresses
+RewriteRule ^wp-(admin|login\.php|content|includes)(.*)$ / [R=301,L]
+RewriteRule ^xmlrpc\.php$ - [F,L]
+RewriteRule ^(sitemap_index|page-sitemap|post-sitemap)\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^feed/?$ /blogs/ [R=301,L]
+RewriteRule ^blood-pressure-check/?$ /regular-blood-pressure-testing/ [R=301,L]
+RewriteRule ^reviews/?$ / [R=301,L]
+RewriteRule ^typhoid\-vaccination\-protect\-your\-life/?$ /typhoid-vaccination/ [R=301,L]
+RewriteRule ^protect\-you\-with\-pneumonia\-vaccine/?$ /pneumonia-vaccine/ [R=301,L]
+RewriteRule ^vaccines\-doses/?$ /travel-clinic-services/ [R=301,L]
+RewriteRule ^travel\-vaccinations\-safe\-and\-healthy/?$ /travel-clinic-services/ [R=301,L]
+RewriteRule ^stay\-healthy\-flu\-vaccination\-service/?$ /flu-vaccination/ [R=301,L]
+RewriteRule ^chickenpox\-vaccine\-your\-best\-defense/?$ /chickenpox-vaccination/ [R=301,L]
+RewriteRule ^best\-and\-trusted\-pharmacy\-for\-flu\-jabs\-flu\-vaccination\-services\-provider\-in\-slough/?$ /flu-vaccination/ [R=301,L]
+RewriteRule ^private\-hpv\-vaccine/?$ /human-papillomavirus-vaccine/ [R=301,L]
+RewriteRule ^private\-travel\-vaccination\-clinic/?$ /travel-clinic-services/ [R=301,L]
+RewriteRule ^pneumonia\-vaccine\-2/?$ /pneumonia-vaccine/ [R=301,L]
+RewriteRule ^stay\-protected\-get\-shingles\-vaccine/?$ /shingles-vaccine/ [R=301,L]
+RewriteRule ^yellow\-fever\-vaccine/?$ /yellow-fever/ [R=301,L]
+RewriteRule ^category/uncategorized/?$ /blogs/ [R=301,L]
+RewriteRule ^category/nhs\-services/?$ /nhs-services/ [R=301,L]
+RewriteRule ^category/travel\-clinic/?$ /travel-clinic-services/ [R=301,L]
+RewriteRule ^category/private\-services/?$ /private-services/ [R=301,L]
+RewriteRule ^category/blogs/?$ /blogs/ [R=301,L]
+RewriteRule ^chickenpox\-varicella\-vaccine/?$ /chickenpox-vaccination/ [R=301,L]
+RewriteRule ^flu\-influenza\-vaccination/?$ /flu-vaccination/ [R=301,L]
+RewriteRule ^pneumonia\-pneumococcal\-vaccine/?$ /pneumonia-vaccine/ [R=301,L]
+RewriteRule ^shingles\-herpes\-zoster\-vaccine/?$ /shingles-vaccine/ [R=301,L]
+RewriteRule ^coming\-soon/?$ /yellow-fever/ [R=301,L]
+RewriteRule ^ear\-wax\-removal/?$ /private-services/ [R=301,L]
+# Add trailing slash to page folders
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Strict-Transport-Security "max-age=31536000"
+<FilesMatch "\.(css|js|svg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+<FilesMatch "\.(md|py)$">
+Require all denied
+</FilesMatch>

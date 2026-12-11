@@ -1,0 +1,63 @@
+(function(){
+  // Dropdown menus (click/tap and keyboard; hover on desktop)
+  var dds=[].slice.call(document.querySelectorAll('.dd'));
+  function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false');}});}
+  dds.forEach(function(d){
+    var b=d.querySelector('.ddb');
+    b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+    d.addEventListener('mouseenter',function(){if(window.matchMedia('(hover:hover)').matches){closeAll(d);d.classList.add('open');b.setAttribute('aria-expanded','true');}});
+    d.addEventListener('mouseleave',function(){if(window.matchMedia('(hover:hover)').matches){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+  });
+  document.addEventListener('click',function(){closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  // Mobile menu
+  var bg=document.querySelector('.burger'),mn=document.getElementById('mnav');
+  if(bg&&mn)bg.addEventListener('click',function(){var o=mn.hasAttribute('hidden');if(o)mn.removeAttribute('hidden');else mn.setAttribute('hidden','');bg.setAttribute('aria-expanded',o);});
+  // Open now (UK time)
+  try{
+    var H={1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,14]};
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var g=function(t){return (p.find(function(x){return x.type===t;})||{}).value;};
+    var wd={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0}[g('weekday')],h=parseInt(g('hour'),10)+parseInt(g('minute'),10)/60,t=H[wd];
+    var open=t&&h>=t[0]&&h<t[1];
+    var txt=open?'Open now · until '+(t[1]>12?t[1]-12+'pm':t[1]+'am'):'Closed now';
+    document.querySelectorAll('[data-open-label]').forEach(function(el){el.innerHTML='<span class="open-dot'+(open?'':' closed')+'"></span> '+txt;});
+  }catch(e){}
+  // Finder
+  var f=document.querySelector('[data-finder]');
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href=f.querySelector('select').value;});
+  // Map click-to-load
+  document.querySelectorAll('[data-load-map]').forEach(function(b){b.addEventListener('click',function(){var box=b.closest('[data-map]');box.innerHTML='<iframe title="Map showing Burnham Health Pharmacy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="'+box.getAttribute('data-map')+'"></iframe>';});});
+  // Blog filters
+  var fl=document.querySelectorAll('[data-cat]');
+  document.querySelectorAll('.filters .chip').forEach(function(c){c.addEventListener('click',function(){var k=c.getAttribute('data-cat');
+    document.querySelectorAll('.filters .chip').forEach(function(x){x.setAttribute('aria-pressed',x===c);});
+    document.querySelectorAll('[data-posts] .post').forEach(function(p){p.style.display=(k==='all'||p.getAttribute('data-cat')===k)?'':'none';});});});
+  // Booking embed
+  var bw=document.querySelector('[data-booking]'),u=(window.SITE_CONFIG||{}).bookingUrl;
+  if(bw&&u&&/^https:\/\//.test(u)){
+    var bl=document.querySelector('[data-booking-lead]');if(bl)bl.textContent='Choose your service and a time that suits you. You will get an email confirmation straight away, and so will we.';bw.innerHTML='<div class="bk-top"><span>Secure booking. You will receive an email confirmation.</span><a href="'+u+'" target="_blank" rel="noopener">Open in new window</a></div><iframe title="Book an appointment" src="'+u+'" loading="lazy"></iframe>';
+  }
+  // Make every "Book" button go straight to the booking page diary
+})();
+(function(){
+  var box=document.querySelector('[data-checker]');if(!box)return;
+  var data=JSON.parse(box.getAttribute('data-checker')),sel=box.querySelector('select'),out=box.querySelector('.ck-out');
+  var vl={};box.querySelectorAll('[data-vlinks] a').forEach(function(a){vl[a.getAttribute('data-v')]=a;});
+  var gl={};box.querySelectorAll('[data-glinks] a').forEach(function(a){gl[a.getAttribute('data-g')]=a;});
+  var M={high:'High risk. Anti-malaria tablets are strongly advised.',some:'Present in some areas. Tablets may be advised depending on where you go.',low:'Low risk in most tourist areas. Tablets are rarely needed, but we will check your route.',none:'No malaria risk for most travellers.'};
+  var Y={required:'A yellow fever certificate is required to enter. We are a registered Yellow Fever Centre and issue it at your appointment.',recommended:'Yellow fever vaccine is recommended for most areas. A certificate may be needed if you arrive from another risk country.',areas:'Yellow fever vaccine is recommended for some areas (for example the Amazon). A certificate may be needed for onward travel.','from-risk':'A yellow fever certificate is only needed if you arrive from, or transit through, a yellow fever risk country.',none:'No yellow fever requirement.'};
+  function chips(codes){var w=document.createElement('div');w.className='chips';codes.split('').forEach(function(c){if(vl[c])w.appendChild(vl[c].cloneNode(true));});return w;}
+  function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+  sel.addEventListener('change',function(){
+    out.innerHTML='';var d=data[sel.value];if(!d)return;
+    var card=el('div','ck-card');card.appendChild(el('h2','', 'Travelling to '+d.n));
+    card.appendChild(el('h3','','Usually recommended'));card.appendChild(chips(d.c.replace('Y','')+(d.y==='required'||d.y==='recommended'?'Y':'')));
+    if(d.s){var s=d.s;if(d.y==='required'||d.y==='recommended')s=s.replace('Y','');card.appendChild(el('h3','','Sometimes recommended (depends on your trip)'));card.appendChild(chips(s));}
+    card.appendChild(el('h3','','Malaria'));card.appendChild(el('p','',M[d.m]));
+    card.appendChild(el('h3','','Yellow fever'));card.appendChild(el('p','',Y[d.y]));
+    var b=el('div','btns');var bk=document.querySelector('.hero .btn-m');if(bk){var x=bk.cloneNode(true);x.lastChild.textContent=' Book a travel consultation';b.appendChild(x);}
+    if(d.g&&gl[d.g]){var g=gl[d.g].cloneNode(true);g.className='btn btn-o';b.appendChild(g);}
+    card.appendChild(b);out.appendChild(card);
+  });
+})();
