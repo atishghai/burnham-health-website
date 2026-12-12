@@ -146,7 +146,7 @@ def org_schema():
     return {"@context": "https://schema.org", "@type": "Pharmacy", "@id": SITE + "/#pharmacy", "name": NAME,
             "alternateName": f"{NAME} – {TAG}", "url": SITE + "/", "telephone": TEL, "email": EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": TOWN, "addressRegion": COUNTY, "postalCode": PC, "addressCountry": "GB"},
-            "hasMap": GMAPS, "openingHoursSpecification": oh, "priceRange": "££",
+            "hasMap": GMAPS, "openingHoursSpecification": oh, "priceRange": "££", "image": SITE + "/assets/shopfront.jpg",
             "areaServed": [{"@type": "City", "name": n} for n in ["Burnham", "Slough", "Maidenhead", "Windsor", "Taplow", "Farnham Royal", "Cippenham", "Dorney"]],
             "employee": {"@type": "Person", "name": SUPT, "jobTitle": "Superintendent Pharmacist"}}
 
@@ -178,7 +178,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261212b">
 {ld}
 </head>
 <body>
@@ -187,8 +187,8 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 {breadcrumb(crumbs) if crumbs and not minimal else ''}{body.replace('href="/booking/"', 'href="#book"') + ad_book_section() if minimal else body}
 </main>
 {mini_footer() if minimal else footer()}
-<script src="/assets/config.js?v=20261212"></script>
-<script src="/assets/site.js?v=20261212" defer></script>
+<script src="/assets/config.js?v=20261212b"></script>
+<script src="/assets/site.js?v=20261212b" defer></script>
 </body>
 </html>'''
     d = OUT + path
