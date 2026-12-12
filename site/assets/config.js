@@ -1,8 +1,8 @@
 /* ============================================================
    BOOKING SETTINGS - the only thing you need to edit.
-   Paste your free Setmore booking page link between the quotes,
-   e.g. "https://burnhamhealthpharmacy.setmore.com"
+   Your online booking link (Scripter). Every "Book" button on the
+   site opens this. Change it here if the link ever changes.
    ============================================================ */
 window.SITE_CONFIG = {
-  bookingUrl: ""
+  bookingUrl: "https://my.scripter.digital/appointment/organization/129?location_ids=268"
 };

@@ -33,10 +33,17 @@
   document.querySelectorAll('.filters .chip').forEach(function(c){c.addEventListener('click',function(){var k=c.getAttribute('data-cat');
     document.querySelectorAll('.filters .chip').forEach(function(x){x.setAttribute('aria-pressed',x===c);});
     document.querySelectorAll('[data-posts] .post').forEach(function(p){p.style.display=(k==='all'||p.getAttribute('data-cat')===k)?'':'none';});});});
-  // Booking embed
+  // Online booking (Scripter). Link is set in assets/config.js
   var bw=document.querySelector('[data-booking]'),u=(window.SITE_CONFIG||{}).bookingUrl;
-  if(bw&&u&&/^https:\/\//.test(u)){
-    var bl=document.querySelector('[data-booking-lead]');if(bl)bl.textContent='Choose your service and a time that suits you. You will get an email confirmation straight away, and so will we.';bw.innerHTML='<div class="bk-top"><span>Secure booking. You will receive an email confirmation.</span><a href="'+u+'" target="_blank" rel="noopener">Open in new window</a></div><iframe title="Book an appointment" src="'+u+'" loading="lazy"></iframe>';
+  if(u&&/^https:\/\//.test(u)){
+    // Every "Book" link on the site opens the online booking page in a new tab
+    document.querySelectorAll('a[href="/booking/"],a[href$="booking/index.html"]').forEach(function(a){a.href=u;a.target='_blank';a.rel='noopener';});
+    if(bw){
+      var bl=document.querySelector('[data-booking-lead]');if(bl)bl.textContent='Choose your service and a time that suits you online, or call us and we will book you in.';
+      var fb=bw.querySelector('.bk-fallback');
+      bw.insertAdjacentHTML('afterbegin','<div class="bk-fallback" style="margin-bottom:18px"><h2>Book online</h2><p>Pick your service and a time that suits you. Our secure online booking opens in a new tab.</p><div class="btns"><a class="btn btn-g" href="'+u+'" target="_blank" rel="noopener">Book online now</a></div></div>');
+      if(fb){var h=fb.querySelector('h2');if(h)h.textContent='Prefer to call or email?';}
+    }
   }
   // Make every "Book" button go straight to the booking page diary
 })();
