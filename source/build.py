@@ -110,12 +110,17 @@ def header(active=''):
 </header>'''
 
 def mini_header():
-    return f'''<header class="hdr"><div class="wrap hrow"><a class="logo" href="/" aria-label="{NAME} home"><span class="lm">{ic('cross',22,'#fff')}</span><span><b>Burnham Health</b><small>Pharmacy · {TAG}</small></span></a><div class="hcta" style="display:flex"><a class="btn btn-o hide-s" href="tel:{TEL}">{ic('phone',18)} {PHONE}</a><a class="btn btn-g" style="display:inline-flex" href="/booking/">Book</a></div></div></header>'''
+    return f'''<header class="hdr"><div class="wrap hrow"><span class="logo"><span class="lm">{ic('cross',22,'#fff')}</span><span><b>Burnham Health</b><small>Pharmacy · Travel Clinic</small></span></span><div class="hcta" style="display:flex"><a class="btn btn-o hide-s" href="tel:{TEL}">{ic('phone',18)} {PHONE}</a><a class="btn btn-g" style="display:inline-flex" href="#book">Book</a></div></div></header>'''
 
 def mini_footer():
     prem = f' · Premises GPhC {PREMISES_GPHC}' if PREMISES_GPHC else ''
     return f'''<footer class="ftr"><div class="wrap fbase" style="margin-top:0;border:0"><p><b style="color:#fff">{NAME}</b>, {STREET}, {TOWN}, {PC} · <a href="tel:{TEL}">{PHONE}</a></p><p>Superintendent Pharmacist: {SUPT} (GPhC registration <a href="https://www.pharmacyregulation.org/registers" rel="noopener">{SUPT_GPHC}</a>){prem} · <a href="/privacy-policy/">Privacy policy</a></p><p class="sm">All treatment is subject to a consultation with our pharmacist and is only provided where clinically appropriate.</p></div></footer>
-<div class="dock"><a href="tel:{TEL}">{ic('phone',18)}Call</a><a href="/booking/" class="dk-b">{ic('cal',18)}Book</a><a href="{GMAPS}" rel="noopener">{ic('pin',18)}Directions</a></div>'''
+<div class="dock"><a href="tel:{TEL}">{ic('phone',18)}Call</a><a href="#book" class="dk-b">{ic('cal',18)}Book</a><a href="{GMAPS}" rel="noopener">{ic('pin',18)}Directions</a></div>'''
+
+def ad_book_section():
+    # Booking block for ads landing pages: keeps visitors on the page, so they
+    # never reach the main menu (which names individual vaccines).
+    return f'''<section class="sec" id="book"><div class="wrap"><div class="bookwrap" data-booking><div class="bk-fallback"><h2>Book your appointment</h2><p>Call us and we will book you in straight away. Or email us your travel dates and a few times that suit you, and we will reply to confirm.</p><div class="btns"><a class="btn btn-g" href="tel:{TEL}">{ic('phone',18)} Call {PHONE}</a><a class="btn btn-ghost" style="color:var(--ink,#0B1F3A);border-color:currentColor" href="mailto:{EMAIL}?subject=Travel%20health%20appointment">Email {EMAIL}</a></div><p class="sm">Open Monday to Friday 9am to 6pm and Saturday 9am to 2pm. 30 High Street, Burnham, {PC}.</p></div></div></div></section>'''
 
 def footer():
     hrs = ''.join(f'<li><span>{d}</span><b>{t}</b></li>' for d, t in hrs_short())
@@ -179,7 +184,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 <body>
 {mini_header() if minimal else header()}
 <main id="main">
-{breadcrumb(crumbs) if crumbs and not minimal else ''}{body}
+{breadcrumb(crumbs) if crumbs and not minimal else ''}{body.replace('href="/booking/"', 'href="#book"') + ad_book_section() if minimal else body}
 </main>
 {mini_footer() if minimal else footer()}
 <script src="/assets/config.js"></script>
