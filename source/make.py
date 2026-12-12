@@ -447,7 +447,7 @@ for a, b in redirects:
 # old WordPress paths
 red += ['/sitemap_index.xml /sitemap.xml 301', '/page-sitemap.xml /sitemap.xml 301', '/post-sitemap.xml /sitemap.xml 301', '/feed/ /blogs/ 301', '/wp-admin/* / 301', '/wp-login.php / 301', '/blood-pressure-check/ /regular-blood-pressure-testing/ 301', '/reviews/ / 301']
 open(OUT + '/_redirects', 'w').write('\n'.join(red) + '\n')
-open(OUT + '/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n/assets/*\n  Cache-Control: public, max-age=604800\n')
+open(OUT + '/_headers', 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n/assets/*\n  Cache-Control: public, max-age=604800\n/assets/config.js\n  Cache-Control: public, max-age=300, must-revalidate\n')
 print('pages', len(B.PAGES), 'posts', len(posts), 'redirects', len(redirects))
 
 # ================= Apache / GoDaddy .htaccess =================

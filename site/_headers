@@ -6,3 +6,5 @@
   Strict-Transport-Security: max-age=31536000
 /assets/*
   Cache-Control: public, max-age=604800
+/assets/config.js
+  Cache-Control: public, max-age=300, must-revalidate

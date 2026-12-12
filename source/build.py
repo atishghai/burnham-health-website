@@ -187,8 +187,8 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 {breadcrumb(crumbs) if crumbs and not minimal else ''}{body.replace('href="/booking/"', 'href="#book"') + ad_book_section() if minimal else body}
 </main>
 {mini_footer() if minimal else footer()}
-<script src="/assets/config.js"></script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/config.js?v=20261212"></script>
+<script src="/assets/site.js?v=20261212" defer></script>
 </body>
 </html>'''
     d = OUT + path
