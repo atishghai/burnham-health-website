@@ -122,3 +122,36 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 .mapbox.photo picture,.mapbox.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .mapbox.photo .mapph{inset:auto 16px 16px 16px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;text-align:left;color:#fff;background:rgba(11,31,58,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:14px 16px}.mapbox.photo .mapph b{display:inline-flex;align-items:center;gap:8px}.mapbox.photo .mapph small{display:none}.mapbox.photo .mapph .i{color:#7CE0B8}
 .shopfig{margin:28px 0}.shopfig img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 18px 40px rgba(11,31,58,.18)}.shopfig figcaption{margin-top:10px;font-size:14px;color:var(--mu)}
+/* BMI checker */
+.bmi{background:var(--sky);border:1px solid var(--bd);border-radius:24px;padding:28px;margin:8px 0 8px}
+.bmi fieldset{border:0;margin:0;padding:0;min-width:0}
+.bmi legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.bmi-units{display:inline-flex;background:#fff;border:1px solid var(--bd);border-radius:99px;padding:4px;margin-bottom:20px;flex-wrap:wrap}
+.bmi-units label{cursor:pointer}.bmi-units input{position:absolute;opacity:0;pointer-events:none}
+.bmi-units span{display:block;padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;color:var(--mu)}
+.bmi-units input:checked+span{background:var(--navy);color:#fff}
+.bmi-units input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bmi-grid fieldset{display:flex;gap:10px}
+.bmi-grid fieldset[hidden]{display:none}
+.bmi-grid label{flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid #CFDDE6;border-radius:14px;padding:0 14px}
+.bmi-grid label:focus-within{border-color:var(--g)}
+.bmi-grid input{flex:1;min-width:0;width:100%;border:0;background:none;font:inherit;font-weight:700;font-size:18px;padding:13px 0;color:var(--navy);outline:0}
+.bmi-grid label span{color:var(--mu);font-weight:600;font-size:15px}
+.bmi-eth{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:15px;color:#243B53;cursor:pointer}
+.bmi-eth input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--g)}
+.bmi-err{color:#B42318;font-weight:600;font-size:15px;margin:12px 0 0!important}
+.bmi-out{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:24px;margin-top:22px}
+.bmi-top{display:flex;gap:20px;align-items:center}
+.bmi-num{flex:none;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--mint2);color:var(--g)}
+.bmi-num b{font-size:30px;line-height:1;font-weight:800}.bmi-num span{font-size:13px;font-weight:700;letter-spacing:.06em}
+.bmi-band{margin:0 0 4px!important;font-size:22px}.bmi-msg{margin:0!important;font-size:15.5px}
+.bmi-out.z1 .bmi-num,.bmi-out.z3 .bmi-num{background:#FFF4E5;color:#B45309}
+.bmi-out.z4 .bmi-num,.bmi-out.z5 .bmi-num{background:#FDECEC;color:#B42318}
+.bmi-bar{position:relative;display:flex;height:12px;border-radius:99px;overflow:visible;margin:24px 0 8px}
+.bmi-bar i{display:block;height:100%}
+.bmi-bar .z1{background:#9FC5E8;border-radius:99px 0 0 99px}.bmi-bar .z2{background:#34B38A}.bmi-bar .z3{background:#F5B94A}.bmi-bar .z4{background:#EE8A5B}.bmi-bar .z5{background:#D64545;border-radius:0 99px 99px 0}
+.bmi-pin{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--navy);border:4px solid #fff;box-shadow:0 2px 6px rgba(11,31,58,.3);transition:left .4s}
+.bmi-scale{display:flex;font-size:12.5px;color:var(--mu);font-weight:600}.bmi-scale span{text-align:center;white-space:nowrap}
+.bmi-out .btns{margin-top:20px}
+@media (max-width:640px){.bmi{padding:20px}.bmi-grid{grid-template-columns:1fr}.bmi-top{flex-direction:column;align-items:flex-start;gap:14px}.bmi-num{width:80px;height:80px}.bmi-num b{font-size:24px}.bmi-scale{display:none}}
