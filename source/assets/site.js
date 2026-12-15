@@ -75,3 +75,38 @@
     card.appendChild(b);out.appendChild(card);
   });
 })();
+(function(){
+  // BMI checker (weight management page). NHS adult bands; NICE lower thresholds for some ethnic backgrounds.
+  var box=document.querySelector('[data-bmi]');if(!box)return;
+  var f=box.querySelector('form'),out=box.querySelector('.bmi-out'),err=box.querySelector('.bmi-err');
+  function v(n){var x=parseFloat(f.elements[n].value);return isNaN(x)?null:x;}
+  function units(){return f.querySelector('input[name=u]:checked').value;}
+  function setUnits(){var i=units()==='i';box.querySelectorAll('.bmi-m').forEach(function(e){e.hidden=i;});box.querySelectorAll('.bmi-i').forEach(function(e){e.hidden=!i;});err.hidden=true;}
+  [].forEach.call(f.elements.u,function(r){r.addEventListener('change',setUnits);});
+  function fail(m){err.textContent=m;err.hidden=false;out.hidden=true;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var cm,kg;
+    if(units()==='m'){cm=v('cm');kg=v('kg');}
+    else{var ft=v('ft'),inch=v('in')||0,st=v('st'),lb=v('lb')||0;if(ft===null||st===null)return fail('Please enter your height in feet and inches, and your weight in stones and pounds.');cm=(ft*12+inch)*2.54;kg=(st*14+lb)*0.45359237;}
+    if(cm===null||kg===null)return fail('Please enter your height and weight.');
+    if(cm<100||cm>250)return fail('Please check your height. It should be between 100 cm and 250 cm (3 ft 3 in to 8 ft 2 in).');
+    if(kg<30||kg>300)return fail('Please check your weight. It should be between 30 kg and 300 kg (4 st 10 lb to 47 st).');
+    err.hidden=true;
+    var bmi=kg/Math.pow(cm/100,2),b=Math.round(bmi*10)/10,eth=f.elements.eth.checked;
+    var ow=eth?23:25,ob=eth?27.5:30,band,msg,z;
+    if(b<18.5){z=1;band='Underweight';msg='Your BMI is below the healthy range. Being underweight can affect your health, so it is worth speaking to your GP or one of our pharmacists. Weight loss treatment would not be appropriate.';}
+    else if(b<ow){z=2;band='Healthy weight';msg='Your BMI is in the healthy range. Keep it up with a balanced diet and regular activity.';}
+    else if(b<ob){z=3;band='Overweight';msg='Your BMI is above the healthy range. Losing even a small amount of weight can lower your risk of conditions such as type 2 diabetes and heart disease. A consultation can help you find a plan that works for you.';}
+    else if(b<40){z=4;band='Obese';msg='Your BMI is in the obese range, which raises the risk of conditions such as type 2 diabetes, high blood pressure and heart disease. A consultation with our pharmacist is a good next step to talk through your options.';}
+    else{z=5;band='Severely obese';msg='Your BMI is in the severely obese range. We recommend talking to a health professional about support. Our pharmacist can see you, and may also suggest you speak to your GP.';}
+    if(eth&&z>2)msg+=' This uses the lower thresholds for your family background.';
+    out.querySelector('.bmi-num b').textContent=b.toFixed(1);
+    out.querySelector('.bmi-band').textContent=band;out.querySelector('.bmi-msg').textContent=msg;
+    out.className='bmi-out z'+z;
+    // Marker position: scale runs from BMI 15 to 45
+    var pct=Math.max(0,Math.min(100,(b-15)/30*100));out.querySelector('.bmi-pin').style.left=pct+'%';
+    var bar=out.querySelectorAll('.bmi-bar i'),edges=[15,18.5,ow,ob,40,45];
+    var lab=out.querySelectorAll('.bmi-scale span');bar.forEach(function(el,k){var w=((edges[k+1]-edges[k])/30*100)+'%';el.style.width=w;if(lab[k])lab[k].style.width=w;});
+    out.hidden=false;
+  });
+})();

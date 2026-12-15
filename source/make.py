@@ -174,15 +174,38 @@ page('/travel-clinic-services/', 'Travel Clinic Burnham | Travel Vaccinations ne
      schema=[fsch], crumbs=[('Travel clinic', None)])
 
 
+BMI_TOOL = (
+ '<h2 id="bmi">Check your BMI</h2>'
+ '<p>Body mass index (BMI) is a quick way to see whether your weight is in a healthy range for your height. Enter your details below. Nothing you type leaves your device.</p>'
+ '<div class="bmi" data-bmi><form class="bmi-f" novalidate>'
+ '<div class="bmi-units" role="radiogroup" aria-label="Units"><label><input type="radio" name="u" value="m" checked> <span>Metric (cm, kg)</span></label><label><input type="radio" name="u" value="i"> <span>Imperial (ft, st)</span></label></div>'
+ '<div class="bmi-grid">'
+ '<fieldset class="bmi-m"><legend>Height</legend><label><input type="number" name="cm" inputmode="decimal" min="100" max="250" step="0.1" placeholder="170"><span>cm</span></label></fieldset>'
+ '<fieldset class="bmi-m"><legend>Weight</legend><label><input type="number" name="kg" inputmode="decimal" min="30" max="300" step="0.1" placeholder="75"><span>kg</span></label></fieldset>'
+ '<fieldset class="bmi-i" hidden><legend>Height</legend><label><input type="number" name="ft" inputmode="numeric" min="3" max="8" step="1" placeholder="5"><span>ft</span></label><label><input type="number" name="in" inputmode="decimal" min="0" max="11.9" step="0.1" placeholder="7"><span>in</span></label></fieldset>'
+ '<fieldset class="bmi-i" hidden><legend>Weight</legend><label><input type="number" name="st" inputmode="numeric" min="4" max="47" step="1" placeholder="11"><span>st</span></label><label><input type="number" name="lb" inputmode="decimal" min="0" max="13.9" step="0.1" placeholder="8"><span>lb</span></label></fieldset>'
+ '</div>'
+ '<label class="bmi-eth"><input type="checkbox" name="eth"> <span>I have a South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background</span></label>'
+ '<button class="btn btn-g" type="submit">Calculate my BMI</button>'
+ '<p class="bmi-err" role="alert" hidden></p>'
+ '</form>'
+ '<div class="bmi-out" aria-live="polite" hidden><div class="bmi-top"><div class="bmi-num"><b></b><span>BMI</span></div><div><h3 class="bmi-band"></h3><p class="bmi-msg"></p></div></div>'
+ '<div class="bmi-bar" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><i class="z5"></i><span class="bmi-pin"></span></div>'
+ '<div class="bmi-scale" aria-hidden="true"><span>Underweight</span><span>Healthy</span><span>Overweight</span><span>Obese</span><span>Severe</span></div>'
+ '<div class="btns"><a class="btn btn-g" href="/booking/">Book a weight management consultation</a><a class="btn btn-o" href="tel:' + TEL + '">Call ' + PHONE + '</a></div></div></div>'
+ '<div class="note">' + ic('shield', 20) + '<p>This checker is for adults aged 18 and over and is general information only. It uses the NHS adult BMI ranges: under 18.5 underweight, 18.5 to 24.9 healthy, 25 to 29.9 overweight, 30 to 39.9 obese, and 40 or above severely obese. If you have a South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background, health risks start at a lower BMI, so NICE uses 23 for overweight and 27.5 for obesity. BMI does not account for muscle, age or body shape, and it is not suitable in pregnancy or for children. Your BMI alone does not decide whether weight loss treatment is right for you: our pharmacist will measure you and assess your health at your consultation. Measuring your waist helps too: it should usually be less than half your height.</p></div>'
+)
+
 # Weight
 simple('/weight-loss-clinic/', 'Weight Loss Clinic Burnham | Medical Weight Management near Slough',
  'Pharmacist-led weight management in Burnham. Face-to-face consultations, regular check-ins and medical treatment where clinically appropriate.',
  'WEIGHT MANAGEMENT', 'Weight loss clinic in Burnham', 'A supportive, face-to-face programme led by our pharmacists, with medical treatment where clinically appropriate.',
  '<p class="big">Losing weight is hard, and you do not have to do it alone. Our weight management service combines regular in-person check-ins with practical advice on food, activity and habits, and prescription treatment if it is clinically appropriate for you.</p>'
+ + BMI_TOOL +
  '<h2>How the programme works</h2><ol class="olist"><li><b>Consultation.</b> We measure your weight, BMI and blood pressure, and talk through your health, medicines and goals.</li><li><b>Personal plan.</b> We agree a realistic plan, and discuss whether medical treatment such as weight loss injections is suitable.</li><li><b>Regular reviews.</b> Face-to-face check-ins to track progress, manage side effects and adjust your plan.</li></ol>'
  '<h2>Who is it for?</h2>' + ul(['Adults with a BMI of 30 or above, or 27 and above with a weight-related condition such as type 2 diabetes or high blood pressure, for medical treatment', 'Anyone who wants structured support to lose weight safely']) +
  '<div class="note">' + ic('shield', 20) + '<p>Prescription treatment is only supplied after a full assessment and where it is safe and clinically appropriate. It is not suitable for everyone.</p></div>',
- faqs=[('Is this an online service?', 'No. You see our pharmacists in person in Burnham, which means proper checks and real support.'), ('How much does it cost?', 'Costs depend on your plan and any treatment. We explain all costs at your first consultation.')],
+ faqs=[('Is this an online service?', 'No. You see our pharmacists in person in Burnham, which means proper checks and real support.'), ('Does my BMI mean I can have weight loss injections?', 'Not on its own. BMI is one part of the picture. Whether any medical treatment is suitable depends on a full assessment of your health, medicines and history at your consultation, and some people are not suitable whatever their BMI.'), ('How much does it cost?', 'Costs depend on your plan and any treatment. We explain all costs at your first consultation.')],
  crumbs=[('Weight management', None)], chips=['Face-to-face', 'Pharmacist-led', 'Regular check-ins'], side_extra=related_posts(['how-do-weight-loss-injections-work', 'weight-loss-injection-side-effects-and-how-to-manage-them', 'weight-loss-clinic-uk-what-to-expect-at-your-first-consultation', 'medical-weight-management']))
 
 # BP
