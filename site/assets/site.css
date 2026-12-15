@@ -21,6 +21,8 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 .ddb:hover,.nl:hover,.dd.open .ddb{background:var(--sky);text-decoration:none}
 .ddp{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:0 30px 60px -20px rgba(11,31,58,.35);padding:10px;min-width:320px;z-index:60}
 .ddp.wide{display:none;min-width:560px;grid-template-columns:1fr 1fr}
+/* invisible bridge over the gap so the menu stays open while the pointer moves down */
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .dd.open .ddp{display:block}.dd.open .ddp.wide{display:grid}
 .ddp a{display:block;padding:9px 12px;border-radius:10px;color:var(--navy)}.ddp a:hover{background:var(--sky);text-decoration:none}.ddp b{display:block;font-size:15px}.ddp span{display:block;font-size:13px;color:var(--mu)}
 .hcta{display:flex;gap:10px;align-items:center;margin-left:auto}
