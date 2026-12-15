@@ -4,9 +4,16 @@
   function closeAll(except){dds.forEach(function(d){if(d!==except){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false');}});}
   dds.forEach(function(d){
     var b=d.querySelector('.ddb');
-    b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
-    d.addEventListener('mouseenter',function(){if(window.matchMedia('(hover:hover)').matches){closeAll(d);d.classList.add('open');b.setAttribute('aria-expanded','true');}});
-    d.addEventListener('mouseleave',function(){if(window.matchMedia('(hover:hover)').matches){d.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+    var t=null,hov=window.matchMedia('(hover:hover) and (pointer:fine)');
+    function show(){clearTimeout(t);closeAll(d);d.classList.add('open');b.setAttribute('aria-expanded','true');}
+    function hide(){clearTimeout(t);d.classList.remove('open');b.setAttribute('aria-expanded','false');}
+    // Click: with a mouse the menu is already open from hovering, so a click keeps it open instead of shutting it
+    b.addEventListener('click',function(e){e.stopPropagation();if(hov.matches||!d.classList.contains('open'))show();else hide();});
+    // If another menu is already open, wait a moment before switching, so cutting across a neighbouring heading on the way into a menu doesn't swap menus
+    d.addEventListener('mouseenter',function(){if(!hov.matches)return;clearTimeout(t);var other=dds.some(function(x){return x!==d&&x.classList.contains('open');});if(other)t=setTimeout(show,180);else show();});
+    // Short delay before closing so a slightly wobbly move towards the menu doesn't shut it
+    d.addEventListener('mouseleave',function(){if(hov.matches){clearTimeout(t);if(d.classList.contains('open'))t=setTimeout(hide,300);}});
+    d.querySelector('.ddp').addEventListener('click',function(e){e.stopPropagation();});
   });
   document.addEventListener('click',function(){closeAll();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
