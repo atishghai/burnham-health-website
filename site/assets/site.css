@@ -155,3 +155,7 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 .bmi-scale{display:flex;font-size:12.5px;color:var(--mu);font-weight:600}.bmi-scale span{text-align:center;white-space:nowrap}
 .bmi-out .btns{margin-top:20px}
 @media (max-width:640px){.bmi{padding:20px}.bmi-grid{grid-template-columns:1fr}.bmi-top{flex-direction:column;align-items:flex-start;gap:14px}.bmi-num{width:80px;height:80px}.bmi-num b{font-size:24px}.bmi-scale{display:none}}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:720px;margin:0 auto;background:#fff;color:var(--navy);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -12px rgba(11,31,58,.35);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cookie p{margin:0;flex:1 1 320px;font-size:14.5px;line-height:1.5}.cookie p a{color:var(--g);text-decoration:underline}
+.cookie-b{display:flex;gap:10px}.cookie .btn{padding:10px 20px;font-size:15px}
+@media(max-width:640px){.cookie{bottom:86px;left:10px;right:10px;padding:14px}.cookie-b{width:100%}.cookie-b .btn{flex:1}}

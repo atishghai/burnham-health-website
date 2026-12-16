@@ -110,3 +110,41 @@
     out.hidden=false;
   });
 })();
+(function(){
+  // Cookie consent + Google Analytics 4. GA only loads after the visitor clicks Accept.
+  // Measurement ID is set in assets/config.js (gaId). Choice is kept in localStorage.
+  var id=(window.SITE_CONFIG||{}).gaId,K='bhp-consent',loaded=false;
+  if(!id||!/^G-[A-Z0-9]+$/.test(id))return;
+  function get(){try{return localStorage.getItem(K);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(K,v);}catch(e){}}
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  function load(){
+    gtag('consent','update',{analytics_storage:'granted'});
+    if(loaded)return;loaded=true;
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+    gtag('js',new Date());gtag('config',id);
+  }
+  function clearGa(){
+    // Remove Google Analytics cookies if the visitor withdraws consent
+    var host=location.hostname.replace(/^www\./,'');
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n)){['',host,'.'+host].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');});}});
+  }
+  var bar=null;
+  function hideBar(){if(bar){bar.remove();bar=null;}}
+  function showBar(){
+    if(bar)return;
+    bar=document.createElement('div');bar.className='cookie';bar.setAttribute('role','region');bar.setAttribute('aria-label','Cookie choice');
+    bar.innerHTML='<p><b>Can we use analytics cookies?</b> They help us see which pages are useful so we can improve the website. We never use them for advertising. <a href="/privacy-policy/">Read more</a></p><div class="cookie-b"><button type="button" class="btn btn-g" data-c="yes">Accept</button><button type="button" class="btn btn-o" data-c="no">Reject</button></div>';
+    bar.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;
+      if(b.getAttribute('data-c')==='yes'){set('granted');load();}
+      else{var was=get()==='granted';set('denied');gtag('consent','update',{analytics_storage:'denied'});clearGa();if(was&&loaded){location.reload();return;}}
+      hideBar();});
+    document.body.appendChild(bar);
+  }
+  var c=get();
+  if(c==='granted')load();else if(c!=='denied')showBar();
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-cookie-settings]');if(!a)return;e.preventDefault();showBar();});
+})();

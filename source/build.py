@@ -114,7 +114,7 @@ def mini_header():
 
 def mini_footer():
     prem = f' · Premises GPhC {PREMISES_GPHC}' if PREMISES_GPHC else ''
-    return f'''<footer class="ftr"><div class="wrap fbase" style="margin-top:0;border:0"><p><b style="color:#fff">{NAME}</b>, {STREET}, {TOWN}, {PC} · <a href="tel:{TEL}">{PHONE}</a></p><p>Superintendent Pharmacist: {SUPT} (GPhC registration <a href="https://www.pharmacyregulation.org/registers" rel="noopener">{SUPT_GPHC}</a>){prem} · <a href="/privacy-policy/">Privacy policy</a></p><p class="sm">All treatment is subject to a consultation with our pharmacist and is only provided where clinically appropriate.</p></div></footer>
+    return f'''<footer class="ftr"><div class="wrap fbase" style="margin-top:0;border:0"><p><b style="color:#fff">{NAME}</b>, {STREET}, {TOWN}, {PC} · <a href="tel:{TEL}">{PHONE}</a></p><p>Superintendent Pharmacist: {SUPT} (GPhC registration <a href="https://www.pharmacyregulation.org/registers" rel="noopener">{SUPT_GPHC}</a>){prem} · <a href="/privacy-policy/">Privacy policy</a> · <a href="#" data-cookie-settings>Cookie settings</a></p><p class="sm">All treatment is subject to a consultation with our pharmacist and is only provided where clinically appropriate.</p></div></footer>
 <div class="dock"><a href="tel:{TEL}">{ic('phone',18)}Call</a><a href="#book" class="dk-b">{ic('cal',18)}Book</a><a href="{GMAPS}" rel="noopener">{ic('pin',18)}Directions</a></div>'''
 
 def ad_book_section():
@@ -134,7 +134,7 @@ def footer():
 <div><h3>Areas</h3><a href="/pharmacy-in-burnham/">Pharmacy in Burnham</a><a href="/pharmacy-in-slough/">Pharmacy in Slough</a><a href="/pharmacy-in-maidenhead/">Pharmacy in Maidenhead</a><a href="/pharmacy-in-windsor/">Pharmacy in Windsor</a><h3 style="margin-top:18px">Opening hours</h3><ul class="hrs">{hrs}</ul></div>
 </div>
 <div class="wrap fbase"><p>{NAME} · Superintendent Pharmacist: {SUPT} (GPhC registration <a href="https://www.pharmacyregulation.org/registers" rel="noopener">{SUPT_GPHC}</a>){prem} · ICO registration ZA849666. Registered with the <a href="https://www.pharmacyregulation.org/registers" rel="noopener">General Pharmaceutical Council</a>.</p>
-<p><a href="/privacy-policy/">Privacy policy</a> · <a href="/complaints/">Complaints &amp; feedback</a> · <a href="/sitemap.xml">Sitemap</a> · © {datetime.date.today().year} {NAME}</p>
+<p><a href="/privacy-policy/">Privacy policy</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="/complaints/">Complaints &amp; feedback</a> · <a href="/sitemap.xml">Sitemap</a> · © {datetime.date.today().year} {NAME}</p>
 <p class="sm">Information on this website is general and does not replace advice from a healthcare professional. In an emergency call 999. For urgent advice call NHS 111.</p></div>
 </footer>
 <div class="dock"><a href="tel:{TEL}">{ic('phone',18)}Call</a><a href="/booking/" class="dk-b">{ic('cal',18)}Book</a><a href="{GMAPS}" rel="noopener">{ic('pin',18)}Directions</a></div>'''
@@ -178,7 +178,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site.css?v=20261216">
 {ld}
 </head>
 <body>
@@ -187,8 +187,8 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 {breadcrumb(crumbs) if crumbs and not minimal else ''}{body.replace('href="/booking/"', 'href="#book"') + ad_book_section() if minimal else body}
 </main>
 {mini_footer() if minimal else footer()}
-<script src="/assets/config.js?v=20261215b"></script>
-<script src="/assets/site.js?v=20261215b" defer></script>
+<script src="/assets/config.js?v=20261216"></script>
+<script src="/assets/site.js?v=20261216" defer></script>
 </body>
 </html>'''
     d = OUT + path
