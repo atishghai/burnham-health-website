@@ -148,3 +148,20 @@
   if(c==='granted')load();else if(c!=='denied')showBar();
   document.addEventListener('click',function(e){var a=e.target.closest('[data-cookie-settings]');if(!a)return;e.preventDefault();showBar();});
 })();
+(function(){
+  // Christmas banner: shows from 1 December to 1 January (UK date), then hides itself. Closing it hides it for the rest of the season.
+  try{
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+    var g=function(t){return parseInt((p.find(function(x){return x.type===t;})||{}).value,10);};
+    var m=g('month'),d=g('day'),y=g('year');
+    if(!(m===12||(m===1&&d===1)))return;
+    var season=m===12?y:y-1,key='bhp-xmas-'+season;
+    try{if(localStorage.getItem(key))return;}catch(e){}
+    var b=document.createElement('div');b.className='xmas';b.setAttribute('role','region');b.setAttribute('aria-label','Season\u2019s greetings');
+    var flakes='';for(var i=0;i<14;i++)flakes+='<span class="xm-s" aria-hidden="true" style="left:'+(3+i*7)+'%;animation-duration:'+(5+(i*37%5))+'s;animation-delay:-'+(i*53%6)+'s">\u2744</span>';
+    b.innerHTML=flakes+'<div class="wrap"><span class="xm-i" aria-hidden="true">\uD83C\uDF84</span><p><b>Merry Christmas</b> and a happy New Year from all of us at Burnham Health Pharmacy</p><span class="xm-i" aria-hidden="true">\uD83C\uDF81</span><button type="button" class="xm-x" aria-label="Close Christmas message">\u00D7</button></div>';
+    b.querySelector('.xm-x').addEventListener('click',function(){b.remove();try{localStorage.setItem(key,'1');}catch(e){}});
+    var skip=document.querySelector('.skip');
+    if(skip&&skip.parentNode===document.body)skip.insertAdjacentElement('afterend',b);else document.body.insertBefore(b,document.body.firstChild);
+  }catch(e){}
+})();

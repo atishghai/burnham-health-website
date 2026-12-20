@@ -159,3 +159,13 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 .cookie p{margin:0;flex:1 1 320px;font-size:14.5px;line-height:1.5}.cookie p a{color:var(--g);text-decoration:underline}
 .cookie-b{display:flex;gap:10px}.cookie .btn{padding:10px 20px;font-size:15px}
 @media(max-width:640px){.cookie{bottom:86px;left:10px;right:10px;padding:14px}.cookie-b{width:100%}.cookie-b .btn{flex:1}}
+.xmas{position:relative;overflow:hidden;background:linear-gradient(90deg,#7A1420,#B0232F 50%,#7A1420);color:#fff;font-size:15px}
+.xmas .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:10px;padding-bottom:10px;padding-right:56px;text-align:center}
+.xmas p{margin:0;line-height:1.4}.xmas b{color:#FFE29A;font-weight:800}
+.xm-i{font-size:20px;line-height:1;flex:none}
+.xm-x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.xm-x:hover{background:rgba(255,255,255,.28)}
+.xm-s{position:absolute;top:-12px;color:rgba(255,255,255,.55);font-size:11px;pointer-events:none;animation:xmfall linear infinite}
+@keyframes xmfall{to{transform:translateY(70px) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.xm-s{display:none}}
+@media (max-width:640px){.xmas{font-size:14px}.xmas .wrap{padding-left:14px;gap:8px;justify-content:flex-start;text-align:left}.xm-i:last-of-type{display:none}}
