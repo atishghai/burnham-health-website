@@ -23,11 +23,14 @@
   // Open now (UK time)
   try{
     var H={1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,14]};
-    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
     var g=function(t){return (p.find(function(x){return x.type===t;})||{}).value;};
     var wd={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0}[g('weekday')],h=parseInt(g('hour'),10)+parseInt(g('minute'),10)/60,t=H[wd];
+    // Bank holiday closures (month-day)
+    var hol={'12-25':1,'12-26':1}[g('month')+'-'+g('day')];
+    if(hol)t=null;
     var open=t&&h>=t[0]&&h<t[1];
-    var txt=open?'Open now · until '+(t[1]>12?t[1]-12+'pm':t[1]+'am'):'Closed now';
+    var txt=open?'Open now · until '+(t[1]>12?t[1]-12+'pm':t[1]+'am'):(hol?'Closed today for Christmas':'Closed now');
     document.querySelectorAll('[data-open-label]').forEach(function(el){el.innerHTML='<span class="open-dot'+(open?'':' closed')+'"></span> '+txt;});
   }catch(e){}
   // Finder
@@ -159,7 +162,7 @@
     try{if(localStorage.getItem(key))return;}catch(e){}
     var b=document.createElement('div');b.className='xmas';b.setAttribute('role','region');b.setAttribute('aria-label','Season\u2019s greetings');
     var flakes='';for(var i=0;i<14;i++)flakes+='<span class="xm-s" aria-hidden="true" style="left:'+(3+i*7)+'%;animation-duration:'+(5+(i*37%5))+'s;animation-delay:-'+(i*53%6)+'s">\u2744</span>';
-    b.innerHTML=flakes+'<div class="wrap"><span class="xm-i" aria-hidden="true">\uD83C\uDF84</span><p><b>Merry Christmas</b> and a happy New Year from all of us at Burnham Health Pharmacy</p><span class="xm-i" aria-hidden="true">\uD83C\uDF81</span><button type="button" class="xm-x" aria-label="Close Christmas message">\u00D7</button></div>';
+    b.innerHTML=flakes+'<div class="wrap"><span class="xm-i" aria-hidden="true">\uD83C\uDF84</span><p><b>Merry Christmas</b> and a happy New Year from all of us at Burnham Health Pharmacy<span class="xm-h">We are closed on Christmas Day and Boxing Day (25 and 26 December).</span></p><span class="xm-i" aria-hidden="true">\uD83C\uDF81</span><button type="button" class="xm-x" aria-label="Close Christmas message">\u00D7</button></div>';
     b.querySelector('.xm-x').addEventListener('click',function(){b.remove();try{localStorage.setItem(key,'1');}catch(e){}});
     var skip=document.querySelector('.skip');
     if(skip&&skip.parentNode===document.body)skip.insertAdjacentElement('afterend',b);else document.body.insertBefore(b,document.body.firstChild);

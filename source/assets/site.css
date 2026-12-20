@@ -169,3 +169,4 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 @keyframes xmfall{to{transform:translateY(70px) rotate(180deg)}}
 @media (prefers-reduced-motion:reduce){.xm-s{display:none}}
 @media (max-width:640px){.xmas{font-size:14px}.xmas .wrap{padding-left:14px;gap:8px;justify-content:flex-start;text-align:left}.xm-i:last-of-type{display:none}}
+.xm-h{display:block;font-size:13.5px;color:#FFE9EC;margin-top:2px}
