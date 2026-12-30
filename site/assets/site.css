@@ -165,3 +165,8 @@ h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.035em}h2{fo
 .hn-x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .hn-x:hover{background:rgba(255,255,255,.3)}
 @media (max-width:640px){.hnote{font-size:14px}.hnote .wrap{padding-left:18px;justify-content:flex-start;text-align:left}}
+.pcard .pc-n{font-size:46px;font-weight:800;line-height:1.1;margin:14px 0 10px;color:inherit}.pcard .pc-n span{font-size:17px;font-weight:600;opacity:.8}
+.nhsbox{background:var(--sky);border:1px solid var(--bd);border-left:5px solid var(--g);border-radius:20px;padding:26px 28px;margin:32px 0}.prose .nhsbox h2{margin-top:0;font-size:24px}.nhsbox p:last-child{margin:0}
+.tblw{overflow-x:auto;border:1px solid var(--bd);border-radius:20px;margin:18px 0 8px}.cmp{width:100%;border-collapse:collapse;font-size:16px}.cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}.cmp thead th{background:var(--navy);color:#fff}.cmp tbody th{font-weight:700;background:var(--sky)}.cmp tbody tr:last-child>*{border-bottom:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:640px){.nhsbox{padding:22px 18px}.cmp{font-size:15px}.cmp th,.cmp td{padding:12px 10px}}

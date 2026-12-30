@@ -31,7 +31,7 @@ def map_block(h2='Find us on Burnham High Street'):
 <div class="areas"><h3>Your local pharmacy for Burnham and nearby</h3><p>Patients visit us from across South Bucks and East Berkshire for travel vaccinations, NHS Pharmacy First and private clinics.</p><div class="chips">{chips}</div></div></div></section>'''
 
 # ================= HOMEPAGE =================
-finder_opts = [('Travel vaccinations', '/travel-clinic-services/'), ('Yellow fever vaccine', '/yellow-fever/'), ('Pharmacy First (NHS)', '/pharmacy-first/'), ('Weight management', '/weight-loss-clinic/'), ('Flu jab', '/flu-vaccination/'), ('Shingles vaccine', '/shingles-vaccine/'), ('Nominate us for prescriptions', '/nominate-us/'), ('Blood pressure check', '/regular-blood-pressure-testing/'), ('Contraception', '/oral-contraception/')]
+finder_opts = [('Travel vaccinations', '/travel-clinic-services/'), ('Yellow fever vaccine', '/yellow-fever/'), ('Pharmacy First (NHS)', '/pharmacy-first/'), ('Weight management', '/weight-loss-clinic/'), ('Flu jab', '/flu-vaccination/'), ('Shingles vaccine', '/shingles-vaccine/'), ('MenB vaccine', '/menb-vaccine/'), ('Nominate us for prescriptions', '/nominate-us/'), ('Blood pressure check', '/regular-blood-pressure-testing/'), ('Contraception', '/oral-contraception/')]
 finder = f'''<div class="glass finder"><div class="gl-h">{ic('clock',18)}<b data-open-label>Opening hours</b></div>
 <form class="fnd" action="/booking/" data-finder><label for="fnd">What do you need help with?</label><div class="frow"><select id="fnd" name="service">{''.join(f'<option value="{h}">{t}</option>' for t,h in finder_opts)}</select><button class="btn btn-m" type="submit">Go {ic('arrow',16)}</button></div></form>
 <div class="qtiles"><a href="/pharmacy-first/">{ic('cross',20)}<span>Pharmacy First</span></a><a href="/travel-clinic-services/">{ic('globe',20)}<span>Travel clinic</span></a><a href="/weight-loss-clinic/">{ic('scale',20)}<span>Weight loss</span></a><a href="/nominate-us/">{ic('rx',20)}<span>Nominate us</span></a></div>
@@ -43,14 +43,14 @@ home_hero = f'''<section class="hero home"><div class="wrap hgrid">
 <div class="btns"><a class="btn btn-m" href="/booking/">{ic('cal',18)} Book an appointment</a><a class="btn btn-ghost" href="#services">Browse services</a></div>
 <div class="trust"><span>{ic('shield',16)}Registered Yellow Fever Centre</span><span>{ic('cross',16)}NHS Pharmacy First</span><span>{ic('truck',16)}Free prescription delivery</span></div></div>
 <div class="hside">{finder}</div></div></section>
-<div class="ticker" aria-hidden="true"><div class="tk">{''.join(f'<span>{t}</span>' for t in ['Travel vaccinations','Yellow fever centre','Free travel consultation','NHS Pharmacy First','Weight management','Flu jabs','Shingles vaccine','Free delivery','Blood pressure checks','Contraception']*2)}</div></div>'''
+<div class="ticker" aria-hidden="true"><div class="tk">{''.join(f'<span>{t}</span>' for t in ['Travel vaccinations','Yellow fever centre','Free travel consultation','NHS Pharmacy First','Weight management','Flu jabs','Shingles vaccine','MenB vaccine','Free delivery','Blood pressure checks','Contraception']*2)}</div></div>'''
 
 svc_cards = [
  card('NHS Pharmacy First', 'Treatment for sinusitis, sore throat, earache, infected insect bites, impetigo, shingles and UTIs. No GP appointment needed.', '/pharmacy-first/', 'NHS', 'cross'),
  card('Travel clinic', 'Free travel consultation, every travel vaccine, malaria tablets and expert advice for your itinerary.', '/travel-clinic-services/', 'Private', 'globe'),
  card('Yellow Fever Centre', 'Registered Yellow Fever Vaccination Centre. Certificate issued at your appointment.', '/yellow-fever/', 'Private', 'shield'),
  card('Weight management', 'A face-to-face, pharmacist-led programme with medical treatment where clinically appropriate.', '/weight-loss-clinic/', 'Private', 'scale'),
- card('Flu &amp; private vaccines', 'NHS and private flu jabs, plus shingles, pneumonia, HPV and chickenpox vaccines.', '/private-services/', 'NHS &amp; Private', 'syringe'),
+ card('Flu &amp; private vaccines', 'NHS and private flu jabs, plus MenB, shingles, pneumonia, HPV and chickenpox vaccines.', '/private-services/', 'NHS &amp; Private', 'syringe'),
 ]
 nominate = f'''<section class="sec"><div class="wrap"><div class="split navy">
 <div><div class="kick">PRESCRIPTIONS</div><h2>Nominate us and never chase a prescription again</h2><p>Choose Burnham Health Pharmacy as your nominated pharmacy and your GP will send your NHS prescriptions straight to us. We will get them ready, and we can deliver them to your door for free.</p>
@@ -98,7 +98,7 @@ def vaccine_page(v, parent=('Travel clinic', '/travel-clinic-services/'), privat
     title = v['short'] + ('' if 'vacc' in v['short'].lower() else ' vaccine')
     body = hero(('TRAVEL VACCINATION' if not private else 'PRIVATE VACCINATION') + ' · BURNHAM', esc(title) + ' in Burnham', v['meta'].split('. ')[0] + '.', ('Book ' + v['short'] + ' vaccine', '/booking/'),
                 chips=(['Private consultation'] if private else ['Free travel consultation']) + ['Same-week appointments', 'Near Slough, Maidenhead &amp; Windsor']) + body_with_side(main, aside(related_posts(v['related']))) + fq + related_vaccines(v, private) + cta_band()
-    sch = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": v['title'], "about": {"@type": "MedicalTherapy", "name": title}, "lastReviewed": B.TODAY, "reviewedBy": {"@type": "Person", "name": SUPT, "jobTitle": "Superintendent Pharmacist"}, "provider": {"@id": SITE + "/#pharmacy"}}
+    sch = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": v['title'], "about": {"@type": "MedicalTherapy", "name": title}, "lastReviewed": B.REVIEWED, "reviewedBy": {"@type": "Person", "name": SUPT, "jobTitle": "Superintendent Pharmacist"}, "provider": {"@id": SITE + "/#pharmacy"}}
     page('/' + v['slug'] + '/', v['title'], v['meta'], body, schema=[sch, fsch] if fsch else [sch], crumbs=[(parent[0], parent[1]), (esc(title), None)])
 
 def related_vaccines(v, private):
@@ -108,6 +108,55 @@ def related_vaccines(v, private):
 
 for v in VACCINES: vaccine_page(v)
 for v in PRIVATE_VACCINES: vaccine_page(v, parent=('Private services', '/private-services/'), private=True)
+
+# ================= MENB (private) =================
+# Facts checked 2026-12-30 against NHS.uk, GOV.UK (UKHSA) and the Bexsero SmPC. No "reviewedBy" until the pharmacist confirms.
+def menb_page():
+    path = '/menb-vaccine/'; S(path)
+    assert PRICE_BY_URL[path][0] == '£129 per dose', 'MenB price changed: update the figures in menb_page()'
+    finder = 'https://www.nhs.uk/nhs-services/vaccination-and-booking-services/find-a-pharmacy-that-offers-walkin-menb-vaccinations-for-young-people/'
+    side = f'''<div class="glass pcard"><div class="gl-h">{ic('syringe',18)}<b>Private MenB vaccine</b></div><p class="pc-n">£129 <span>per dose</span></p><ul class="hrs"><li><span>Usual course</span><b>2 doses</b></li><li><span>Total for 2 doses</span><b>£258</b></li><li><span>Pharmacist consultation</span><b>Included</b></li></ul><div class="gl-a"><a href="tel:{TEL}">{ic('phone',16)} {PHONE}</a><a href="{GMAPS}" rel="noopener">{ic('pin',16)} Directions</a></div></div>'''
+    main = f'''<p class="big">Meningitis B (MenB) is rare, but it can become life-threatening within hours. Vaccination is the best way to lower the risk, and you can have it privately at our pharmacy on Burnham High Street if you do not qualify for it free on the NHS.</p>
+<h2>What is meningitis B?</h2><p>MenB is an infection caused by group B meningococcal bacteria. It can cause meningitis (swelling of the lining around the brain and spinal cord) and septicaemia (blood poisoning). It is now the most common cause of meningococcal disease in the UK. Around 1 in 10 people who get it die, and some survivors are left with hearing loss, brain damage or lost limbs.</p>
+<h2>Who should consider a private MenB vaccine?</h2>{ul(['Teenagers and young adults who are not eligible for the free NHS vaccine','Students starting or returning to university, or living in shared accommodation','Parents of older children who were not offered MenB as babies. The NHS baby programme only began in 2015','Adults who would like protection for themselves'])}
+<p>Booking for a child? Please call us first on <a href="tel:{TEL}">{PHONE}</a> so we can check their age and vaccination history.</p>
+<div class="nhsbox"><h2>Check first: could you have it free on the NHS?</h2><p>We would rather you did not pay for a vaccine you can have for nothing. In England, MenB is free for:</p>{ul(['<b>Babies</b>, at 8 weeks, 12 weeks and 1 year. Missed doses can be given up to the age of 2, through your GP','<b>Anyone born between 1 September 2007 and 31 August 2008</b>','<b>First-time undergraduates who started university in autumn 2026</b>, and some residential college students, if born on or after 21 July 2001','<b>Some people with certain health conditions, or at higher risk of gonorrhoea</b>, through their GP, specialist or sexual health clinic'])}
+<p>The offer for young people is temporary. First doses must be given by <b>12 February 2027</b> and second doses by <b>31 March 2027</b>. <a href="{finder}" rel="noopener">Find a pharmacy giving the free NHS MenB vaccine</a>.</p></div>
+<h2>MenB vaccine price</h2><p>The private MenB vaccine costs <b>£129 per dose</b>. Most people need two doses, so a full course is usually <b>£258</b>. Your pharmacist will confirm how many doses you need before you pay for anything.</p>
+<h2>Doses and timing</h2>{ul(['Usually two doses for anyone aged 2 or over, given at least one month apart. The exact gap depends on the vaccine used','Protection builds about two weeks after the second dose, so book early if you are getting ready for university','Both doses need to be the same brand. If you have already had a dose elsewhere, please bring your record','It can usually be given at the same visit as other vaccines, such as MenACWY'])}
+<h2>MenB or MenACWY: what is the difference?</h2><p>They protect against different types of the same bacteria, and one does not replace the other. Many teenagers have had MenACWY at school but have never had MenB.</p>
+<div class="tblw"><table class="cmp"><thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col">MenB</th><th scope="col">MenACWY</th></tr></thead><tbody>
+<tr><th scope="row">Protects against</th><td>Most group B strains</td><td>Groups A, C, W and Y</td></tr>
+<tr><th scope="row">Usual course</th><td>2 doses</td><td>1 dose</td></tr>
+<tr><th scope="row">Offered at school</th><td>No</td><td>Yes, around Year 9</td></tr>
+<tr><th scope="row">Needed for Hajj and Umrah</th><td>No</td><td>Yes, with a certificate</td></tr>
+<tr><th scope="row">Our private price</th><td>£129 per dose</td><td><a href="/meningitis-acwy-vaccine/">£60</a></td></tr></tbody></table></div>
+<h2>Possible side effects</h2><p>The most common are a sore, red or swollen arm, headache, feeling sick, aching muscles or joints and feeling generally unwell. Young children often get a high temperature. These usually pass within a day or two. Serious allergic reactions are very rare, and our team is trained to treat them.</p>
+<div class="note warn">{ic('heart',20)}<p><b>Know the signs of meningitis and septicaemia.</b> Symptoms include a high temperature, severe headache, stiff neck, dislike of bright light, vomiting, confusion, drowsiness, cold hands and feet, fast breathing, blotchy skin, seizures, or a rash that does not fade when you press a glass against it. <b>Do not wait for a rash. Call 999 or go to A&amp;E straight away.</b> No vaccine covers every cause, so act on symptoms even if you have been vaccinated.</p></div>
+<h2>Your appointment</h2><ol class="olist"><li><b>Book online or call us.</b> Tell us it is for the MenB vaccine.</li><li><b>Talk to the pharmacist.</b> We check your medical history, allergies and past vaccines, and whether you could have it free.</li><li><b>Have your first dose,</b> if it is right for you, in our private consultation room.</li><li><b>Book your second dose</b> before you leave.</li></ol>
+<h2>MenB vaccine near Slough, Maidenhead and Windsor</h2><p>We are at {STREET}, {TOWN} {PC}, a short trip from Slough, Maidenhead, Windsor, Taplow, Farnham Royal and Cippenham. <a href="/booking/">Book online</a> or call {PHONE}.</p>
+<p class="sm">Sources: <a href="https://www.nhs.uk/vaccinations/menb-vaccine/" rel="noopener">NHS: MenB vaccine</a> and <a href="https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended" rel="noopener">GOV.UK: MenB offer for young people</a>. Written by the Burnham Health Pharmacy team, December 2026.</p>'''
+    faqs = [('How much does the MenB vaccine cost privately?', 'It costs £129 per dose at Burnham Health Pharmacy. Most people need two doses, which comes to £258. See all our <a href="/prices/">prices</a>.'),
+            ('Can adults have the MenB vaccine?', 'Yes, adults can have it privately if it is suitable for them. There is little research in people over 50, so your pharmacist will talk through whether it is worthwhile for you.'),
+            ('I had a meningitis vaccine at school. Am I protected against MenB?', 'Probably not. The school vaccine is MenACWY, which does not cover group B. MenB is a separate vaccine.'),
+            ('How long does MenB protection last?', 'Evidence suggests at least 5 years after a two-dose course in teenagers. Your pharmacist can tell you whether a booster is worth considering.'),
+            ('Does the MenB vaccine protect against all meningitis?', 'No. It protects against most strains of group B only. Other bacteria and viruses also cause meningitis, so always act on symptoms.'),
+            ('Can the MenB vaccine give me meningitis?', 'No. It contains no live bacteria, so it cannot cause the infection.'),
+            ('Where can I get a private MenB vaccine near Slough, Maidenhead or Windsor?', f'At Burnham Health Pharmacy, {STREET}, {TOWN} {PC}. Book online or call {PHONE}.')]
+    fq, fsch = faq_html(faqs, 'MenB vaccine questions')
+    more = [card('Meningitis ACWY', 'For Hajj and Umrah, students and travel to the meningitis belt.', '/meningitis-acwy-vaccine/', 'Private', 'syringe'),
+            card('HPV vaccine', 'For adults who missed the school programme.', '/human-papillomavirus-vaccine/', 'Private', 'syringe'),
+            card('All private services', 'See every private vaccine and clinic we offer.', '/private-services/', 'Private', 'cross')]
+    body = hero('PRIVATE VACCINATION · BURNHAM', 'MenB vaccine in Burnham', 'Private meningitis B vaccination for people who cannot have it free on the NHS. £129 per dose, with a pharmacist consultation included.', ('Book MenB vaccine', '/booking/'), side=side, chips=['£129 per dose', 'Pharmacist consultation', 'Near Slough, Maidenhead &amp; Windsor']) + \
+        body_with_side(main, aside(related_posts(['meningitis-acwy-vaccine-uk-for-students-and-travellers-tips']))) + fq + sec('Other vaccines', grid(more), cls='alt') + cta_band('Book your MenB vaccine', 'Book online or call us and we will find a time that suits you.')
+    title = 'MenB Vaccine Burnham, near Slough | Private Meningitis B £129'
+    meta = 'Private MenB (meningitis B) vaccine at Burnham Health Pharmacy, near Slough, Maidenhead and Windsor. £129 per dose. Check NHS eligibility and book.'
+    web = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": title, "url": SITE + path, "datePublished": "2026-12-30", "about": {"@type": "MedicalTherapy", "name": "Meningitis B (MenB) vaccine"}, "publisher": {"@id": SITE + "/#pharmacy"}}
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": "Private MenB (meningitis B) vaccination", "serviceType": "Vaccination", "url": SITE + path,
+           "provider": {"@type": "Pharmacy", "@id": SITE + "/#pharmacy", "name": NAME, "telephone": TEL, "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": TOWN, "postalCode": PC, "addressCountry": "GB"}},
+           "areaServed": ["Burnham", "Slough", "Maidenhead", "Windsor"], "offers": {"@type": "Offer", "price": "129.00", "priceCurrency": "GBP", "description": "Price per dose", "url": SITE + path}}
+    page(path, title, meta, body, schema=[web, svc, fsch], crumbs=[('Private services', '/private-services/'), ('MenB vaccine', None)])
+menb_page()
 
 # ================= CONDITION PAGES =================
 for c in CONDITIONS:
@@ -120,7 +169,7 @@ for c in CONDITIONS:
     fq, fsch = faq_html([('Do I need an appointment?', 'No. You can walk in during opening hours, or book online to reduce waiting.'), ('Is it free?', 'The consultation is free. Any medicine supplied is free if you normally get free NHS prescriptions; otherwise the standard prescription charge applies.')])
     body = hero('NHS PHARMACY FIRST · ' + c['ages'].upper(), esc(c['name']) + ' treatment in Burnham', 'Assessment and, where clinically appropriate, NHS treatment from our pharmacists. No GP appointment needed.', ('Book or walk in', '/booking/'), chips=['Free NHS consultation', 'Private consultation room', 'Walk-ins welcome']) + \
         body_with_side(main, aside(related_posts(c['related']))) + fq + sec('Other Pharmacy First conditions', '<div class="conds wide">' + ''.join(f'<a class="cond" href="/{x["slug"]}/"><b>{x["name"]}</b><span>{x["ages"]}</span></a>' for x in CONDITIONS if x is not c) + '</div>', cls='alt') + cta_band()
-    sch = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": c['title'], "about": {"@type": "MedicalCondition", "name": c['name']}, "lastReviewed": B.TODAY, "reviewedBy": {"@type": "Person", "name": SUPT}}
+    sch = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": c['title'], "about": {"@type": "MedicalCondition", "name": c['name']}, "lastReviewed": B.REVIEWED, "reviewedBy": {"@type": "Person", "name": SUPT}}
     page('/' + c['slug'] + '/', c['title'], c['meta'], body, schema=[sch, fsch], crumbs=[('NHS Pharmacy First', '/pharmacy-first/'), (esc(c['name']), None)])
 
 # ================= SERVICE PAGES =================
@@ -155,10 +204,10 @@ page('/nhs-services/', 'NHS Services | Burnham Health Pharmacy', 'Free NHS servi
      hero('NHS SERVICES', 'NHS services in Burnham', 'Free NHS care from your local pharmacy, often without a GP appointment.', chips=['Free at the point of care', 'Private consultation room']) + sec('Our NHS services', grid(nhs_cards)) + cta_band(), crumbs=[('NHS services', None)])
 
 # Private services hub
-pv_cards = [card(v['short'], v['meta'].split('. ')[0] + '.', '/' + v['slug'] + '/', 'Private', 'syringe') for v in PRIVATE_VACCINES] + \
+pv_cards = [card(v['short'], v['meta'].split('. ')[0] + '.', '/' + v['slug'] + '/', 'Private', 'syringe') for v in PRIVATE_VACCINES] + [card('MenB vaccine', 'Private meningitis B vaccination, £129 per dose.', '/menb-vaccine/', 'Private', 'syringe')] + \
  [card('Weight management', 'Pharmacist-led medical weight loss.', '/weight-loss-clinic/', 'Private', 'scale'), card('Travel clinic', 'All travel vaccines and malaria tablets.', '/travel-clinic-services/', 'Private', 'globe')]
 S('/private-services/')
-page('/private-services/', 'Private Services & Vaccinations | Burnham Health Pharmacy', 'Private vaccinations and clinics in Burnham: shingles, pneumonia, HPV, chickenpox, flu, weight management and travel.',
+page('/private-services/', 'Private Services & Vaccinations | Burnham Health Pharmacy', 'Private vaccinations and clinics in Burnham: MenB, shingles, pneumonia, HPV, chickenpox, flu, weight management and travel.',
      hero('PRIVATE CLINIC', 'Private services &amp; vaccinations', 'Quick access to private vaccines and clinics, with a pharmacist consultation every time.', chips=['Same-week appointments', 'Clear prices at booking']) + sec('Private services', grid(pv_cards)) + cta_band(), crumbs=[('Private services', None)])
 
 # Travel hub
@@ -415,7 +464,7 @@ for grp, items in PRICES:
 pbody = hero('PRICES', 'Our prices', 'Clear prices for our private clinics and vaccinations, and our free NHS services. Your pharmacist confirms the total for your needs before any treatment.', ('Book online', '/booking/'), chips=['No hidden fees', 'Free NHS services']) + \
     f'<section class="sec"><div class="wrap twocol"><div>{rows}<p class="sm" style="margin-top:18px">Prices are per person. Vaccines are only given after a consultation and where clinically appropriate. Prices may change; the price shown when you book applies.</p></div>{aside()}</div></section>' + cta_band()
 S('/prices/')
-page('/prices/', 'Prices | Travel Vaccines & Private Services | Burnham Health Pharmacy', 'Prices for travel vaccinations, yellow fever, private flu jabs, shingles vaccine and more at Burnham Health Pharmacy. Free NHS services.', pbody, crumbs=[('Prices', None)])
+page('/prices/', 'Prices | Travel Vaccines & Private Services | Burnham Health Pharmacy', 'Prices for travel vaccinations, yellow fever, private flu jabs, MenB, shingles vaccine and more at Burnham Health Pharmacy. Free NHS services.', pbody, crumbs=[('Prices', None)])
 
 
 # ================= TRAVEL VACCINE CHECKER =================

@@ -7,6 +7,7 @@ OUT = '/home/user/site/dist'
 CRAWL = '/mnt/project-files/website-rebuild/current-site-crawl.json'
 SITE = 'https://burnhamhealthpharmacy.co.uk'
 TODAY = datetime.date.today().isoformat()
+REVIEWED = '2026-12-16'  # last pharmacist review shown in page schema; change only after a real review
 
 # ---- Business facts (edit here) ----
 NAME = 'Burnham Health Pharmacy'
@@ -64,6 +65,7 @@ NAV = [
    ('All private services', '/private-services/', 'Overview and booking'),
    ('Weight management', '/weight-loss-clinic/', 'Pharmacist-led programme'),
    ('Shingles vaccine', '/shingles-vaccine/', 'Adults 50+'),
+   ('MenB vaccine', '/menb-vaccine/', 'Meningitis B protection'),
    ('Pneumonia vaccine', '/pneumonia-vaccine/', 'Private pneumococcal'),
    ('HPV vaccine', '/human-papillomavirus-vaccine/', 'Adults up to 45'),
    ('Chickenpox vaccine', '/chickenpox-vaccination/', 'Children and adults'),
@@ -178,7 +180,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, noindex=False, ogtyp
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261230">
+<link rel="stylesheet" href="/assets/site.css?v=20261231">
 {ld}
 </head>
 <body>
