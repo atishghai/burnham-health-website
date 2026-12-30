@@ -82,7 +82,7 @@ VACCINES = [
   who=['Pilgrims travelling for Hajj or Umrah (a certificate is required)','Travel to the African meningitis belt, especially in the dry season','Students and young adults who missed the school or university dose'],
   sched=['A single injection for most people','Give at least 10 days before arrival in Saudi Arabia for Hajj or Umrah','We provide a vaccination certificate for your visa application'],
   side='A sore arm, headache or feeling tired for a day or two.',
-  faq=[('How long is the certificate valid for Hajj and Umrah?','Saudi requirements can change, so please check the current rules for your trip. We will make sure your certificate meets them.')],
+  faq=[('Does the MenACWY vaccine protect against meningitis B?','No. MenB needs a separate vaccine, which we also offer privately. See our <a href="/menb-vaccine/">MenB vaccine page</a>.'),('How long is the certificate valid for Hajj and Umrah?','Saudi requirements can change, so please check the current rules for your trip. We will make sure your certificate meets them.')],
   related=['meningitis-acwy-vaccine-uk-for-students-and-travellers-tips','hajj-umrah-vaccines-uk-2026-guidelines']),
  dict(slug='diphtheria-tetanus-polio-dtp-vaccine', name='Diphtheria, Tetanus & Polio', short='Diphtheria, Tetanus & Polio (DTP)',
   title='Diphtheria, Tetanus & Polio (DTP) Vaccine Burnham | Travel Booster',
@@ -266,6 +266,7 @@ PRICES = [
  ('Private vaccinations', [
    ('Private flu jab', '£23.99', 'If not eligible on the NHS', '/flu-vaccination/'),
    ('Shingles', '£230 per dose', '2-dose course', '/shingles-vaccine/'),
+   ('Meningitis B (MenB)', '£129 per dose', 'Usually a 2-dose course (£258 in total)', '/menb-vaccine/'),
    ('Pneumonia (pneumococcal)', '£80', 'Single dose', '/pneumonia-vaccine/'),
    ('HPV', '£155 per dose', '2 or 3 doses', '/human-papillomavirus-vaccine/'),
    ('Chickenpox', '£70 per dose', '2-dose course', '/chickenpox-vaccination/'),
