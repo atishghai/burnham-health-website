@@ -27,10 +27,10 @@
     var g=function(t){return (p.find(function(x){return x.type===t;})||{}).value;};
     var wd={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0}[g('weekday')],h=parseInt(g('hour'),10)+parseInt(g('minute'),10)/60,t=H[wd];
     // Bank holiday closures (month-day)
-    var hol={'12-25':1,'12-28':1}[g('month')+'-'+g('day')];
+    var hol={'1-1':1}[parseInt(g('month'),10)+'-'+parseInt(g('day'),10)];
     if(hol)t=null;
     var open=t&&h>=t[0]&&h<t[1];
-    var txt=open?'Open now · until '+(t[1]>12?t[1]-12+'pm':t[1]+'am'):(hol?'Closed today for the holiday':'Closed now');
+    var txt=open?'Open now · until '+(t[1]>12?t[1]-12+'pm':t[1]+'am'):(hol?'Closed today (bank holiday)':'Closed now');
     document.querySelectorAll('[data-open-label]').forEach(function(el){el.innerHTML='<span class="open-dot'+(open?'':' closed')+'"></span> '+txt;});
   }catch(e){}
   // Finder
@@ -152,18 +152,21 @@
   document.addEventListener('click',function(e){var a=e.target.closest('[data-cookie-settings]');if(!a)return;e.preventDefault();showBar();});
 })();
 (function(){
-  // Christmas banner: shows from 1 December to 1 January (UK date), then hides itself. Closing it hides it for the rest of the season.
+  // Holiday opening notice at the top of every page. Each entry shows from its start date to its end date (UK date, inclusive), then hides itself.
+  // Closing it hides that notice on this device. Dates are year-month-day numbers, e.g. 20270101.
+  var NOTICES=[
+    {id:'ny2027',from:20261229,to:20270101,html:'<b>New Year\u2019s Day:</b> we are closed on Friday 1 January. Open as usual from Saturday 2 January, 9am to 2pm.'}
+  ];
   try{
     var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
     var g=function(t){return parseInt((p.find(function(x){return x.type===t;})||{}).value,10);};
-    var m=g('month'),d=g('day'),y=g('year');
-    if(!(m===12||(m===1&&d===1)))return;
-    var season=m===12?y:y-1,key='bhp-xmas-'+season;
+    var today=g('year')*10000+g('month')*100+g('day');
+    var n=NOTICES.filter(function(x){return today>=x.from&&today<=x.to;})[0];if(!n)return;
+    var key='bhp-notice-'+n.id;
     try{if(localStorage.getItem(key))return;}catch(e){}
-    var b=document.createElement('div');b.className='xmas';b.setAttribute('role','region');b.setAttribute('aria-label','Season\u2019s greetings');
-    var flakes='';for(var i=0;i<14;i++)flakes+='<span class="xm-s" aria-hidden="true" style="left:'+(3+i*7)+'%;animation-duration:'+(5+(i*37%5))+'s;animation-delay:-'+(i*53%6)+'s">\u2744</span>';
-    b.innerHTML=flakes+'<div class="wrap"><span class="xm-i" aria-hidden="true">\uD83C\uDF84</span><p><b>Merry Christmas</b> and a happy New Year from all of us at Burnham Health Pharmacy<span class="xm-h">Closed Christmas Day (Fri 25 Dec) and Mon 28 Dec. Open as usual Sat 26 Dec, 9am to 2pm.</span></p><span class="xm-i" aria-hidden="true">\uD83C\uDF81</span><button type="button" class="xm-x" aria-label="Close Christmas message">\u00D7</button></div>';
-    b.querySelector('.xm-x').addEventListener('click',function(){b.remove();try{localStorage.setItem(key,'1');}catch(e){}});
+    var b=document.createElement('div');b.className='hnote';b.setAttribute('role','region');b.setAttribute('aria-label','Opening hours notice');
+    b.innerHTML='<div class="wrap"><p>'+n.html+'</p><button type="button" class="hn-x" aria-label="Close notice">\u00D7</button></div>';
+    b.querySelector('.hn-x').addEventListener('click',function(){b.remove();try{localStorage.setItem(key,'1');}catch(e){}});
     var skip=document.querySelector('.skip');
     if(skip&&skip.parentNode===document.body)skip.insertAdjacentElement('afterend',b);else document.body.insertBefore(b,document.body.firstChild);
   }catch(e){}
