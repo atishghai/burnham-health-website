@@ -168,7 +168,7 @@ for c in CONDITIONS:
 <div class="note warn">{ic('heart',20)}<p><b>When to get urgent help.</b> {c['urgent']} Call NHS 111 or 999 in an emergency.</p></div>'''
     fq, fsch = faq_html([('Do I need an appointment?', 'No. You can walk in during opening hours, or book online to reduce waiting.'), ('Is it free?', 'The consultation is free. Any medicine supplied is free if you normally get free NHS prescriptions; otherwise the standard prescription charge applies.')])
     body = hero('NHS PHARMACY FIRST · ' + c['ages'].upper(), esc(c['name']) + ' treatment in Burnham', 'Assessment and, where clinically appropriate, NHS treatment from our pharmacists. No GP appointment needed.', ('Book or walk in', '/booking/'), chips=['Free NHS consultation', 'Private consultation room', 'Walk-ins welcome']) + \
-        body_with_side(main, aside(related_posts(c['related']))) + fq + sec('Other Pharmacy First conditions', '<div class="conds wide">' + ''.join(f'<a class="cond" href="/{x["slug"]}/"><b>{x["name"]}</b><span>{x["ages"]}</span></a>' for x in CONDITIONS if x is not c) + '</div>', cls='alt') + cta_band()
+        body_with_side(main, aside(related_posts((['winter-bugs-pharmacy-first-burnham-slough'] if c['slug'] in ('sinusitis', 'sore-throat', 'earache') else []) + c['related']))) + fq + sec('Other Pharmacy First conditions', '<div class="conds wide">' + ''.join(f'<a class="cond" href="/{x["slug"]}/"><b>{x["name"]}</b><span>{x["ages"]}</span></a>' for x in CONDITIONS if x is not c) + '</div>', cls='alt') + cta_band()
     sch = {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": c['title'], "about": {"@type": "MedicalCondition", "name": c['name']}, "lastReviewed": B.REVIEWED, "reviewedBy": {"@type": "Person", "name": SUPT}}
     page('/' + c['slug'] + '/', c['title'], c['meta'], body, schema=[sch, fsch], crumbs=[('NHS Pharmacy First', '/pharmacy-first/'), (esc(c['name']), None)])
 
@@ -190,7 +190,7 @@ simple('/pharmacy-first/', 'NHS Pharmacy First Burnham | Treatment Without a GP 
  '<h2>What does it cost?</h2><p>The consultation is free. If you normally get free NHS prescriptions, your treatment is free too. Otherwise you pay the standard NHS prescription charge.</p>'
  '<p>We can also help with minor illnesses that are not part of Pharmacy First, with advice and over-the-counter treatments.</p>',
  faqs=[('Can I just walk in?', 'Yes. Walk-ins are welcome during opening hours. Booking online can reduce your wait.'), ('Can children use Pharmacy First?', 'Yes, for some conditions. Earache is for ages 1 to 17, impetigo and infected insect bites from age 1, and sore throat from age 5.')],
- crumbs=[('NHS Pharmacy First', None)], chips=['Free NHS service', 'No GP appointment', 'Walk-ins welcome'])
+ crumbs=[('NHS Pharmacy First', None)], chips=['Free NHS service', 'No GP appointment', 'Walk-ins welcome'], side_extra=related_posts(['winter-bugs-pharmacy-first-burnham-slough']))
 
 # NHS services hub
 nhs_cards = [card('Pharmacy First', 'Seven common conditions treated by our pharmacists.', '/pharmacy-first/', 'NHS', 'cross'),
@@ -394,7 +394,7 @@ AREAS = {
 for slug, (town, intro, how) in AREAS.items():
     links = [('Travel vaccinations', '/travel-clinic-services/'), ('Yellow fever vaccine', '/yellow-fever/'), ('NHS Pharmacy First', '/pharmacy-first/'), ('Weight management', '/weight-loss-clinic/'), ('Flu jabs', '/flu-vaccination/')]
     cards = [card(t + ' for ' + town, 'Book online or call us. Most appointments within the week.', h, None, 'arrow' if False else 'cross') for t, h in links]
-    related = {'Windsor': ['travel-vaccinations-windsor'], 'Slough': ['nhs-pharmacy-first-slough-what-your-pharmacist-can-treat', 'health-services-in-pharmacy-in-slough', 'pharmacy-slough-your-local-partner-in-health-care', 'explore-the-top-pharmacy-slough-for-family-wellness']}.get(town, [])
+    related = {'Windsor': ['travel-vaccinations-windsor'], 'Slough': ['winter-bugs-pharmacy-first-burnham-slough', 'nhs-pharmacy-first-slough-what-your-pharmacist-can-treat', 'health-services-in-pharmacy-in-slough', 'pharmacy-slough-your-local-partner-in-health-care', 'explore-the-top-pharmacy-slough-for-family-wellness']}.get(town, [])
     tv = ''.join(f'<a class="chip on" href="/{v["slug"]}/">{v["short"]}</a>' for v in VACCINES)
     ds = ''.join(f'<a class="chip" href="/{d["slug"]}/">{d["country"]}</a>' for d in DESTINATIONS)
     main = f'<p class="big">{intro}</p><h2>Travel vaccinations for {town} travellers</h2><p>Our travel clinic offers every travel vaccine in one place, and we are a NaTHNaC registered Yellow Fever Centre, so travellers from {town} do not need to go further afield for a yellow fever certificate. Book a consultation and our pharmacist will recommend exactly what you need for your trip.</p><div class="chips">{tv}</div><h3 style="margin-top:22px">Popular destinations</h3><div class="chips">{ds}</div><h2>Other services popular with {town} patients</h2>' + grid(cards, 'g2') + f'<h2>Getting here from {town}</h2><p>{how} Find us at {STREET}, {TOWN}, {PC}.</p><p><a class="lnk" href="{GMAPS}" rel="noopener">Get directions in Google Maps {ic("arrow",16)}</a></p>'
@@ -430,6 +430,17 @@ for u, x in crawl.items():
     posts.append(dict(u=u, title=title, h1=h1, md=x['md'] or '', cat=cat_of(u, title), body=htmlbody, wc=x['wc'] or 0))
 # order: longer, newer-style guides first (no reliable dates)
 posts.sort(key=lambda p: -p['wc'])
+# yearly refresh of evergreen articles carried over from the old site (update each January)
+YEAR_FIX = {
+ '/top-travel-health-tips-for-spring-and-summer-holiday/': [('In 2026, we are seeing', 'We are seeing'), ('The sun in 2026 can be', 'The sun can be'), ('2026', '2027')],
+ '/travel-vaccination-checklist-for-families-travelling-abroad/': [('In 2026, global travel', 'Global travel'), ('2026', '2027')],
+}
+for p in posts:
+    for a, b in YEAR_FIX.get(p['u'], []):
+        for k in ('title', 'h1', 'md', 'body'): p[k] = p[k].replace(a, b)
+# newest team-written articles first, so they show on the homepage and top of the blog
+from articles import NEW_ARTICLES
+posts = [dict(a) for a in sorted(NEW_ARTICLES, key=lambda a: a['date'], reverse=True)] + posts
 posts_sorted = posts
 
 def post_card(p):
@@ -438,21 +449,24 @@ def post_card(p):
 
 for p in posts:
     mins = max(2, round(p['wc'] / 220))
+    byline = f'Written by the {NAME} team' if p.get('team') else f'Reviewed by {SUPT}, Superintendent Pharmacist (GPhC {SUPT_GPHC})'
     rel = [q for q in posts if q['cat'] == p['cat'] and q is not p][:3]
     relh = '<div class="sbox lite"><h3>More in ' + p['cat'] + '</h3><ul class="rel">' + ''.join(f'<li><a href="{q["u"]}">{esc(q["title"])}</a></li>' for q in rel) + '</ul></div>' if rel else ''
-    art = f'''<section class="ahero"><div class="wrap"><div class="kick">{p['cat'].upper()} · {mins} MIN READ</div><h1>{esc(p['h1'])}</h1><p class="lead">{esc(p['md'])}</p><div class="byline"><span class="av">{ic('check',16,'#0B1F3A')}</span>Reviewed by {SUPT}, Superintendent Pharmacist (GPhC {SUPT_GPHC})</div></div></section>
+    art = f'''<section class="ahero"><div class="wrap"><div class="kick">{p['cat'].upper()} · {mins} MIN READ</div><h1>{esc(p['h1'])}</h1><p class="lead">{esc(p['md'])}</p><div class="byline"><span class="av">{ic('check',16,'#0B1F3A')}</span>{byline}</div></div></section>
 <section class="sec"><div class="wrap twocol"><article class="prose">{p['body']}<div class="note">{ic('shield',20)}<p>This article is general information and does not replace advice from a healthcare professional. If you are unwell, speak to a pharmacist, call NHS 111, or call 999 in an emergency.</p></div></article>{aside(relh)}</div></section>''' + cta_band()
     sch = {"@context": "https://schema.org", "@type": "Article", "headline": p['h1'][:110], "description": p['md'], "mainEntityOfPage": SITE + p['u'],
            "author": {"@type": "Organization", "name": NAME, "url": SITE + "/"}, "reviewedBy": {"@type": "Person", "name": SUPT, "jobTitle": "Superintendent Pharmacist"},
            "publisher": {"@type": "Organization", "name": NAME, "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo.png"}}, "dateModified": B.TODAY}
+    if p.get('team'):
+        del sch['reviewedBy']; sch['datePublished'] = p['date']
     page(p['u'], p['title'] + ' | Burnham Health Pharmacy' if len(p['title']) < 42 else p['title'], p['md'] or p['title'], art, schema=[sch], crumbs=[('Blog', '/blogs/'), (esc(p['title'][:60]), None)], ogtype='article')
 
 cats = sorted({p['cat'] for p in posts})
-blogbody = f'''<section class="hero"><div class="wrap"><div class="kick">HEALTH ADVICE FROM OUR PHARMACISTS</div><h1>The Burnham Health blog</h1><p class="lead">Clear, pharmacist-reviewed advice on travel health, vaccinations, NHS services and everyday wellbeing for families in Burnham, Slough, Maidenhead and Windsor.</p></div></section>
+blogbody = f'''<section class="hero"><div class="wrap"><div class="kick">HEALTH ADVICE FROM OUR PHARMACISTS</div><h1>The Burnham Health blog</h1><p class="lead">Clear advice on travel health, vaccinations, NHS services and everyday wellbeing for families in Burnham, Slough, Maidenhead and Windsor.</p></div></section>
 <section class="sec"><div class="wrap"><div class="filters" role="group" aria-label="Filter articles"><button type="button" class="chip on" data-cat="all" aria-pressed="true">All</button>{''.join(f'<button type="button" class="chip" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}</button>' for c in cats)}</div>
 <div class="grid g3" data-posts>{''.join(post_card(p).replace('<a class="post"', f'<a class="post" data-cat="{esc(p["cat"])}"') for p in posts)}</div></div></section>''' + cta_band()
 S('/blogs/')
-page('/blogs/', 'Health Advice Blog | Burnham Health Pharmacy', 'Pharmacist-reviewed health advice: travel vaccinations, flu and shingles vaccines, Pharmacy First, weight management and more.', blogbody, crumbs=[('Blog', None)])
+page('/blogs/', 'Health Advice Blog | Burnham Health Pharmacy', 'Health advice from Burnham Health Pharmacy: travel vaccinations, flu and shingles vaccines, Pharmacy First, weight management and more.', blogbody, crumbs=[('Blog', None)])
 
 home()
 

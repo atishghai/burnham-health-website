@@ -24,6 +24,7 @@ GMAPS_EMBED = 'https://www.google.com/maps?q=Burnham+Health+Pharmacy,+30+High+St
 
 esc = html.escape
 crawl = {x['u']: x for x in json.load(open(CRAWL))}
+from articles import NEW_ARTICLES, NEW_BY_URL
 PAGES = []  # (path, title) for sitemap
 NOINDEX = set()
 
@@ -245,7 +246,8 @@ def related_posts(slugs):
     out = []
     for s in slugs:
         u = '/' + s + '/'
-        if u in crawl: out.append(f'<li><a href="{u}">{esc(clean_title(crawl[u]["t"]))}</a></li>')
+        if u in NEW_BY_URL: out.append(f'<li><a href="{u}">{esc(NEW_BY_URL[u]["title"])}</a></li>')
+        elif u in crawl: out.append(f'<li><a href="{u}">{esc(clean_title(crawl[u]["t"]))}</a></li>')
     if not out: return ''
     return '<div class="sbox lite"><h3>Related advice</h3><ul class="rel">' + ''.join(out) + '</ul></div>'
 
